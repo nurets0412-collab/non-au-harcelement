@@ -149,34 +149,74 @@ small{display:block;margin-top:12px;color:#d4e1ee}
 <small>Site indépendant de sensibilisation. Il ne remplace pas l'aide des professionnels ou des services d'urgence.</small>
 </footer>
 
+
 <script>
 const form = document.getElementById("aideForm");
 const resultat = document.getElementById("resultat");
 const texteResultat = document.getElementById("texteResultat");
 
-form.addEventListener("submit", function(e) {
-e.preventDefault();
+const SERVEUR_HARCELEMENT =
+  "https://non-au-harcelement.nurets0412.workers.dev";
 
-const type = document.getElementById("type").value;
-const message = document.getElementById("message").value.trim();
+async function envoyerAuServeur(message) {
+  try {
+    const reponse = await fetch(SERVEUR_HARCELEMENT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message })
+    });
 
-const texte = "J'ai besoin d'aide.\n\nType de situation : " +
-type + "\n\nCe que je souhaite expliquer :\n" +
-(message || "Je préfère expliquer ma situation directement.");
+    const donnees = await reponse.json();
 
-texteResultat.textContent = texte;
-resultat.style.display = "block";
-resultat.scrollIntoView({behavior:"smooth"});
+    if (!reponse.ok) throw new Error("Erreur serveur");
+
+    return donnees.response;
+  } catch (erreur) {
+    return "Le service automatique est indisponible. Tu peux contacter le 3018 ou demander de l'aide à un adulte de confiance.";
+  }
+}
+
+form.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const bouton = form.querySelector('button[type="submit"]');
+  const type = document.getElementById("type").value;
+  const message = document.getElementById("message").value.trim();
+
+  const texte =
+    "J'ai besoin d'aide.\n\nType de situation : " +
+    type + "\n\nCe que je souhaite expliquer :\n" +
+    (message || "Je préfère expliquer ma situation directement.");
+
+  bouton.disabled = true;
+  bouton.textContent = "Préparation de la réponse...";
+
+  resultat.style.display = "block";
+  texteResultat.textContent = "Nous préparons une réponse...";
+
+  const reponse = await envoyerAuServeur(texte);
+
+  texteResultat.textContent =
+    texte + "\n\n--- Réponse automatique ---\n" + reponse;
+
+  bouton.disabled = false;
+  bouton.textContent = "Obtenir une réponse";
+
+  resultat.scrollIntoView({ behavior: "smooth" });
 });
 
 document.getElementById("copier").addEventListener("click", async function() {
-try {
-await navigator.clipboard.writeText(texteResultat.textContent);
-this.textContent = "Message copié !";
-} catch(e) {
-this.textContent = "Copie impossible : sélectionne le texte manuellement.";
-}
+  try {
+    await navigator.clipboard.writeText(texteResultat.textContent);
+    this.textContent = "Message copié !";
+  } catch(e) {
+    this.textContent = "Copie impossible : sélectionne le texte manuellement.";
+  }
 });
+</script>
+</body>
+</html>
+
 </script>
 
 <script>
