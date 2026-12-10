@@ -179,6 +179,35 @@ this.textContent = "Copie impossible : sélectionne le texte manuellement.";
 });
 </script>
 
+<script>
+const SERVEUR_HARCELEMENT =
+  "https://non-au-harcelement.nurets0412.workers.dev";
+
+async function envoyerAuServeur(message) {
+  try {
+    const resultat = await fetch(SERVEUR_HARCELEMENT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message })
+    });
+
+    const donnees = await resultat.json();
+
+    if (!resultat.ok) {
+      throw new Error("Erreur du serveur");
+    }
+
+    return donnees.response;
+  } catch (erreur) {
+    return "Impossible de contacter le service pour le moment. Tu peux contacter le 3018 ou demander de l'aide à un adulte de confiance.";
+  }
+}
+</script>
+</body>
+</html>
+
 </body>
 </html>
 
