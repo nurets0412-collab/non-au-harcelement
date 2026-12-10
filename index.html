@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,6 +7,7 @@
 <meta name="theme-color" content="#10233f">
 <meta name="description" content="Non au harcèlement : informer, écouter et aider les victimes.">
 <title>Non au harcèlement</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f8fc;color:#172b46;line-height:1.6}
@@ -17,18 +19,26 @@ nav a{color:#146b83;text-decoration:none;font-weight:bold}
 .hero{background:linear-gradient(135deg,#10233f,#167d91);color:white;text-align:center;padding:65px 20px}
 .hero h2{font-size:34px;margin:0 0 15px}
 .hero p{font-size:18px;max-width:650px;margin:auto auto 25px}
-.btn{display:inline-block;background:#fff;color:#12546c;padding:13px 22px;border-radius:30px;text-decoration:none;font-weight:bold;margin:5px}
+.btn{display:inline-block;background:#fff;color:#12546c;padding:13px 22px;border-radius:30px;text-decoration:none;font-weight:bold;margin:5px;border:0;cursor:pointer}
 main{max-width:950px;margin:auto;padding:25px 16px}
 section{background:white;padding:25px;margin:20px 0;border-radius:16px;box-shadow:0 4px 18px #142c4610}
 h2{color:#126b83}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
 .card{background:#edf6fa;padding:18px;border-radius:12px}
 .help{background:#e5f6f1;border-left:5px solid #159477}
+form{display:grid;gap:15px;margin-top:20px}
+label{font-weight:bold}
+input,select,textarea{width:100%;padding:13px;border:1px solid #bdcbd8;border-radius:9px;font:inherit;background:white}
+textarea{min-height:150px;resize:vertical}
+.form-btn{background:#126b83;color:white;padding:14px;border:0;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+.notice{background:#fff5df;border-left:4px solid #d99a22;padding:15px;border-radius:8px}
+#resultat{display:none;background:#edf6fa;padding:18px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
 footer{text-align:center;background:#10233f;color:white;padding:25px}
 footer a{color:#c8e9f4}
 small{display:block;margin-top:12px;color:#d4e1ee}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -52,10 +62,12 @@ small{display:block;margin-top:12px;color:#d4e1ee}
 </div>
 
 <main>
+
 <section id="comprendre">
 <h2>Comprendre le harcèlement</h2>
 <p>Le harcèlement peut prendre différentes formes : insultes, moqueries répétées, menaces, mises à l'écart, violences ou messages blessants sur Internet.</p>
 <p>Personne ne mérite d'être traité ainsi. En parler à une personne de confiance est une première étape importante.</p>
+
 <div class="cards">
 <div class="card">
 <h3>À l'école</h3>
@@ -73,13 +85,49 @@ small{display:block;margin-top:12px;color:#d4e1ee}
 </section>
 
 <section class="help" id="aide">
-<h2>Tu as besoin d'aide ?</h2>
-<p>Tu peux parler à un adulte de confiance, à un proche ou à un professionnel.</p>
+<h2>Tu as besoin d'aide ? ❤️</h2>
+<p>Tu n'as pas à affronter cette situation seul(e). Tu peux demander de l'aide et expliquer ce que tu vis.</p>
+
 <h3>Le 3018 : aide contre le harcèlement</h3>
 <p>En France, le 3018 accompagne les jeunes et les familles confrontés au harcèlement et au cyberharcèlement.</p>
-<p><strong>Appelle le 3018</strong> ou consulte leur site :</p>
 <a class="btn" href="https://3018.fr/" target="_blank" rel="noopener">Visiter le 3018</a>
-<p>En cas de danger immédiat, appelle le 112 ou le 17.</p>
+
+<h3>Demander de l'aide</h3>
+<p>Tu peux utiliser cet espace pour mettre des mots sur ta situation et préparer une discussion avec une personne de confiance.</p>
+
+<form id="aideForm">
+<div>
+<label for="type">Quel type de harcèlement rencontres-tu ?</label>
+<select id="type" required>
+<option value="">Choisir une réponse</option>
+<option>Harcèlement scolaire</option>
+<option>Cyberharcèlement</option>
+<option>Harcèlement physique</option>
+<option>Harcèlement verbal</option>
+<option>Harcèlement au travail</option>
+<option>Autre situation</option>
+</select>
+</div>
+
+<div>
+<label for="message">Souhaites-tu expliquer ce qui se passe ?</label>
+<textarea id="message" maxlength="3000" placeholder="Écris ici ce que tu souhaites partager. Ne donne pas ton adresse, ton nom complet ou d'autres informations personnelles."></textarea>
+</div>
+
+<button class="form-btn" type="submit">Préparer mon message</button>
+</form>
+
+<div id="resultat" aria-live="polite">
+<h3>Ton message est prêt ❤️</h3>
+<p id="texteResultat"></p>
+<button class="form-btn" type="button" id="copier">Copier mon message</button>
+</div>
+
+<div class="notice">
+<strong>Important :</strong> ce formulaire ne transmet ni ne sauvegarde tes réponses. Ton message reste sur cette page. Il ne constitue pas un signalement.
+</div>
+
+<p><strong>En cas de danger immédiat :</strong> appelle le 17 ou le 112. Si tu ne peux pas parler, tu peux contacter le 114 par SMS ou via le service d'urgence accessible.</p>
 </section>
 
 <section id="parents">
@@ -93,6 +141,7 @@ small{display:block;margin-top:12px;color:#d4e1ee}
 <p>Vous souhaitez contribuer au développement du projet ou proposer un partenariat ?</p>
 <p>Contact : adresse e-mail à ajouter avant le lancement public.</p>
 </section>
+
 </main>
 
 <footer>
@@ -101,5 +150,36 @@ small{display:block;margin-top:12px;color:#d4e1ee}
 <small>Site indépendant de sensibilisation. Il ne remplace pas l'aide des professionnels ou des services d'urgence.</small>
 </footer>
 
+<script>
+const form = document.getElementById("aideForm");
+const resultat = document.getElementById("resultat");
+const texteResultat = document.getElementById("texteResultat");
+
+form.addEventListener("submit", function(e) {
+e.preventDefault();
+
+const type = document.getElementById("type").value;
+const message = document.getElementById("message").value.trim();
+
+const texte = "J'ai besoin d'aide.\n\nType de situation : " +
+type + "\n\nCe que je souhaite expliquer :\n" +
+(message || "Je préfère expliquer ma situation directement.");
+
+texteResultat.textContent = texte;
+resultat.style.display = "block";
+resultat.scrollIntoView({behavior:"smooth"});
+});
+
+document.getElementById("copier").addEventListener("click", async function() {
+try {
+await navigator.clipboard.writeText(texteResultat.textContent);
+this.textContent = "Message copié !";
+} catch(e) {
+this.textContent = "Copie impossible : sélectionne le texte manuellement.";
+}
+});
+</script>
+
 </body>
 </html>
+
