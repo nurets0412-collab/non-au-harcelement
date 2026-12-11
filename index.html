@@ -3,247 +3,540 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10233f">
-<meta name="description" content="Non au harcèlement : informer, écouter et aider les victimes.">
-<title>Non au harcèlement</title>
+<meta name="theme-color" content="#5146c8">
+<meta name="description" content="Non au harcèlement : écouter, informer et accompagner les victimes.">
+<title>Non au harcèlement — Tu n'es pas seul</title>
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f8fc;color:#172b46;line-height:1.6}
-header{background:#10233f;color:white;padding:25px 18px;text-align:center}
-header h1{font-size:30px;margin:5px 0}
-header p{color:#c8e9f4;margin:0}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;padding:15px;background:white}
-nav a{color:#146b83;text-decoration:none;font-weight:bold}
-.hero{background:linear-gradient(135deg,#10233f,#167d91);color:white;text-align:center;padding:65px 20px}
-.hero h2{font-size:34px;margin:0 0 15px}
-.hero p{font-size:18px;max-width:650px;margin:auto auto 25px}
-.btn{display:inline-block;background:#fff;color:#12546c;padding:13px 22px;border-radius:30px;text-decoration:none;font-weight:bold;margin:5px;border:0;cursor:pointer}
-main{max-width:950px;margin:auto;padding:25px 16px}
-section{background:white;padding:25px;margin:20px 0;border-radius:16px;box-shadow:0 4px 18px #142c4610}
-h2{color:#126b83}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:#edf6fa;padding:18px;border-radius:12px}
-.help{background:#e5f6f1;border-left:5px solid #159477}
-form{display:grid;gap:15px;margin-top:20px}
-label{font-weight:bold}
-input,select,textarea{width:100%;padding:13px;border:1px solid #bdcbd8;border-radius:9px;font:inherit;background:white}
-textarea{min-height:150px;resize:vertical}
-.form-btn{background:#126b83;color:white;padding:14px;border:0;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
-.notice{background:#fff5df;border-left:4px solid #d99a22;padding:15px;border-radius:8px}
-#resultat{display:none;background:#edf6fa;padding:18px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
-footer{text-align:center;background:#10233f;color:white;padding:25px}
-footer a{color:#c8e9f4}
-small{display:block;margin-top:12px;color:#d4e1ee}
+:root {
+  --primary:#5146c8;
+  --primary-dark:#39319c;
+  --purple-light:#efedff;
+  --background:#f7f7fc;
+  --text:#25243a;
+  --muted:#6d6c80;
+  --white:#fff;
+  --border:#e9e7f2;
+  --green:#16845c;
+  --red:#c83242;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--background);
+  color:var(--text);
+  line-height:1.6;
+}
+a {color:inherit}
+header {
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.nav {
+  max-width:1100px;
+  margin:auto;
+  padding:13px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.logo {
+  font-size:18px;
+  font-weight:800;
+  color:var(--primary);
+}
+nav {
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+nav a {
+  text-decoration:none;
+  font-size:13px;
+  font-weight:700;
+}
+nav a:hover {color:var(--primary)}
+main {
+  max-width:1100px;
+  margin:auto;
+  padding:25px 20px 60px;
+}
+.hero {
+  background:linear-gradient(135deg,#5146c8,#8274ed);
+  color:white;
+  border-radius:25px;
+  padding:48px 30px;
+  margin-top:15px;
+  text-align:center;
+}
+.hero .symbol {
+  font-size:45px;
+  margin-bottom:5px;
+}
+.hero h1 {
+  font-size:clamp(29px,5vw,45px);
+  line-height:1.15;
+  margin:8px 0 15px;
+}
+.hero p {
+  max-width:620px;
+  margin:0 auto 23px;
+  color:#f1efff;
+}
+.button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:var(--primary);
+  color:white;
+  border:0;
+  padding:13px 19px;
+  border-radius:12px;
+  font-size:15px;
+  font-weight:700;
+  text-decoration:none;
+  cursor:pointer;
+}
+.button:hover {filter:brightness(.94)}
+.button.white {
+  background:white;
+  color:var(--primary-dark);
+}
+.button.light {
+  background:var(--purple-light);
+  color:var(--primary-dark);
+}
+.button.red {background:var(--red)}
+.button.green {background:var(--green)}
+section {margin-top:42px}
+.section-title {
+  font-size:25px;
+  margin:0 0 7px;
+}
+.section-description {
+  color:var(--muted);
+  margin:0 0 20px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+.card {
+  background:white;
+  padding:22px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  box-shadow:0 5px 20px rgba(40,35,90,.035);
+}
+.card h3 {margin:5px 0 8px}
+.card p {
+  color:var(--muted);
+  font-size:14px;
+}
+.card .emoji {font-size:30px}
+.help-box {
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:25px;
+}
+.emergency {
+  background:#fff1f2;
+  border:1px solid #ffd5d9;
+  border-radius:18px;
+  padding:20px;
+}
+.emergency h2 {color:#a51e31}
+.contacts {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:12px;
+  margin-top:18px;
+}
+.contact {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:17px;
+}
+.contact strong {
+  display:block;
+  font-size:25px;
+  color:var(--primary);
+}
+.contact p {
+  font-size:13px;
+  color:var(--muted);
+  min-height:40px;
+}
+.contact a {width:100%}
+.assistant {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:25px;
+}
+label {
+  display:block;
+  font-weight:700;
+  margin:15px 0 7px;
+}
+select,textarea {
+  width:100%;
+  border:1px solid #dcd9eb;
+  border-radius:12px;
+  padding:14px;
+  font:inherit;
+  background:white;
+  color:var(--text);
+}
+textarea {
+  min-height:130px;
+  resize:vertical;
+}
+select:focus,textarea:focus {
+  outline:2px solid #a69eff;
+  border-color:var(--primary);
+}
+.assistant button {margin-top:16px;width:100%}
+#result {
+  display:none;
+  margin-top:20px;
+  padding:18px;
+  border-radius:14px;
+  background:#f0efff;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+#result.error {
+  background:#fff1f2;
+  color:#9d2434;
+}
+.small {
+  font-size:12px;
+  color:var(--muted);
+}
+.steps {
+  padding-left:20px;
+}
+.steps li {margin:9px 0}
+footer {
+  background:#252344;
+  color:white;
+  text-align:center;
+  padding:30px 20px;
+}
+footer p {
+  font-size:13px;
+  color:#d5d2ed;
+}
+@media(max-width:650px) {
+  .nav {align-items:flex-start;flex-direction:column}
+  nav {gap:12px}
+  .hero {padding:35px 20px}
+  main {padding-left:14px;padding-right:14px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<h1>NON AU HARCÈLEMENT</h1>
-<p>Ensemble, brisons le silence.</p>
+  <div class="nav">
+    <div class="logo">💜 Non au harcèlement</div>
+    <nav>
+      <a href="#accueil">Accueil</a>
+      <a href="#assistant">Parler</a>
+      <a href="#aide">Trouver de l'aide</a>
+      <a href="#conseils">Conseils</a>
+    </nav>
+  </div>
 </header>
-
-<nav>
-<a href="#accueil">Accueil</a>
-<a href="#comprendre">Comprendre</a>
-<a href="#aide">Besoin d'aide</a>
-<a href="#parents">Parents</a>
-<a href="#soutenir">Nous soutenir</a>
-</nav>
-
-<div class="hero" id="accueil">
-<h2>Tu n'es pas seul(e).</h2>
-<p>Le harcèlement n'est jamais acceptable. Ici, tu trouveras des informations, des conseils et des contacts pour demander de l'aide.</p>
-<a class="btn" href="#aide">J'ai besoin d'aide</a>
-<a class="btn" href="#comprendre">Je veux comprendre</a>
-</div>
 
 <main>
 
-<section id="comprendre">
-<h2>Comprendre le harcèlement</h2>
-<p>Le harcèlement peut prendre différentes formes : insultes, moqueries répétées, menaces, mises à l'écart, violences ou messages blessants sur Internet.</p>
-<p>Personne ne mérite d'être traité ainsi. En parler à une personne de confiance est une première étape importante.</p>
+<div class="hero" id="accueil">
+  <div class="symbol">💜</div>
+  <h1>Tu n'es pas seul.</h1>
+  <p>
+    Personne ne mérite d'être harcelé.
+    Ici, tu peux trouver une écoute, des conseils
+    et des personnes capables de t'aider.
+  </p>
+  <a class="button white" href="#assistant">J'ai besoin de parler</a>
+</div>
 
-<div class="cards">
-<div class="card">
-<h3>À l'école</h3>
-<p>Les humiliations, les intimidations et l'exclusion répétée doivent être prises au sérieux.</p>
-</div>
-<div class="card">
-<h3>Sur Internet</h3>
-<p>Les messages blessants, menaces et publications humiliantes peuvent être du cyberharcèlement.</p>
-</div>
-<div class="card">
-<h3>Comme témoin</h3>
-<p>Tu peux soutenir la victime, ne pas partager les contenus humiliants et demander de l'aide à un adulte.</p>
-</div>
-</div>
+<section>
+  <h2 class="section-title">Comment pouvons-nous t'aider ?</h2>
+  <p class="section-description">
+    Quelle que soit ta situation, tu as le droit d'être écouté et protégé.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="emoji">🏫</div>
+      <h3>Harcèlement scolaire</h3>
+      <p>Insultes, moqueries, menaces, mises à l'écart ou violences à l'école.</p>
+      <a href="#assistant" class="button light">Obtenir de l'aide</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📱</div>
+      <h3>Cyberharcèlement</h3>
+      <p>Messages blessants, photos diffusées sans accord ou menaces en ligne.</p>
+      <a href="#assistant" class="button light">Obtenir de l'aide</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🛡️</div>
+      <h3>Danger ou violences</h3>
+      <p>Tu as peur ou quelqu'un te fait du mal ? Ta sécurité est prioritaire.</p>
+      <a href="#aide" class="button light">Trouver de l'aide</a>
+    </div>
+  </div>
 </section>
 
-<section class="help" id="aide">
-<h2>Tu as besoin d'aide ? ❤️</h2>
-<p>Tu n'as pas à affronter cette situation seul(e). Tu peux demander de l'aide et expliquer ce que tu vis.</p>
+<section id="assistant">
+  <h2 class="section-title">💬 Parler à notre assistant</h2>
+  <p class="section-description">
+    Explique ce qui se passe avec tes propres mots.
+    Tu peux prendre ton temps.
+  </p>
 
-<h3>Le 3018 : aide contre le harcèlement</h3>
-<p>En France, le 3018 accompagne les jeunes et les familles confrontés au harcèlement et au cyberharcèlement.</p>
-<a class="btn" href="https://3018.fr/" target="_blank" rel="noopener">Visiter le 3018</a>
+  <div class="assistant">
+    <form id="helpForm">
+      <label for="situation">Type de situation</label>
+      <select id="situation" required>
+        <option value="">Choisir une situation</option>
+        <option>Harcèlement scolaire</option>
+        <option>Cyberharcèlement</option>
+        <option>Violences ou danger</option>
+        <option>Autre situation</option>
+      </select>
 
-<h3>Demander de l'aide</h3>
-<p>Tu peux utiliser cet espace pour mettre des mots sur ta situation et préparer une discussion avec une personne de confiance.</p>
+      <label for="message">Ce que tu souhaites expliquer</label>
+      <textarea id="message"
+        placeholder="Tu peux écrire ici ce que tu vis..."
+        minlength="2" maxlength="5000" required></textarea>
 
-<form id="aideForm">
-<div>
-<label for="type">Quel type de harcèlement rencontres-tu ?</label>
-<select id="type" required>
-<option value="">Choisir une réponse</option>
-<option>Harcèlement scolaire</option>
-<option>Cyberharcèlement</option>
-<option>Harcèlement physique</option>
-<option>Harcèlement verbal</option>
-<option>Harcèlement au travail</option>
-<option>Autre situation</option>
-</select>
-</div>
+      <p class="small">
+        Ne partage pas ton nom complet, ton adresse, tes mots de passe
+        ou des photos personnelles.
+      </p>
 
-<div>
-<label for="message">Souhaites-tu expliquer ce qui se passe ?</label>
-<textarea id="message" maxlength="3000" placeholder="Écris ici ce que tu souhaites partager. Ne donne pas ton adresse, ton nom complet ou d'autres informations personnelles."></textarea>
-</div>
+      <button class="button" type="submit" id="sendButton">
+        Envoyer mon message
+      </button>
+    </form>
 
-<button class="form-btn" type="submit">Préparer mon message</button>
-</form>
-
-<div id="resultat" aria-live="polite">
-<h3>Ton message est prêt ❤️</h3>
-<p id="texteResultat"></p>
-<button class="form-btn" type="button" id="copier">Copier mon message</button>
-</div>
-
-<div class="notice">
-<strong>Important :</strong> ce formulaire ne transmet ni ne sauvegarde tes réponses. Ton message reste sur cette page. Il ne constitue pas un signalement.
-</div>
-
-<p><strong>En cas de danger immédiat :</strong> appelle le 17 ou le 112. Si tu ne peux pas parler, tu peux contacter le 114 par SMS ou via le service d'urgence accessible.</p>
+    <div id="result" role="status" aria-live="polite"></div>
+  </div>
 </section>
 
-<section id="parents">
-<h2>Un espace pour les parents</h2>
-<p>Écoutez votre enfant sans le juger. Prenez ses paroles au sérieux, conservez les preuves du cyberharcèlement et contactez son établissement ou les services compétents.</p>
+<section id="aide">
+  <div class="emergency">
+    <h2>🚨 Tu es en danger ?</h2>
+    <p>
+      Si tu es en danger immédiat, éloigne-toi si possible de la personne
+      qui te menace, rejoins un endroit sûr avec d'autres personnes
+      et appelle les secours. N'attends pas une réponse de notre assistant.
+    </p>
+    <a class="button red" href="tel:112">Appeler le 112</a>
+    <a class="button red" href="tel:17">Appeler le 17</a>
+  </div>
+
+  <h2 class="section-title" style="margin-top:25px">📞 Trouver de l'aide</h2>
+  <p class="section-description">
+    Des professionnels peuvent t'écouter et t'accompagner.
+  </p>
+
+  <div class="contacts">
+    <div class="contact">
+      <strong>3018</strong>
+      <b>Harcèlement et cyberharcèlement</b>
+      <p>Pour les jeunes victimes de harcèlement.</p>
+      <a class="button" href="tel:3018">Appeler le 3018</a>
+    </div>
+
+    <div class="contact">
+      <strong>119</strong>
+      <b>Enfance en danger</b>
+      <p>Pour les enfants en danger ou en risque de l'être.</p>
+      <a class="button" href="tel:119">Appeler le 119</a>
+    </div>
+
+    <div class="contact">
+      <strong>3114</strong>
+      <b>Prévention du suicide</b>
+      <p>Pour parler de pensées suicidaires ou de détresse.</p>
+      <a class="button" href="tel:3114">Appeler le 3114</a>
+    </div>
+
+    <div class="contact">
+      <strong>15</strong>
+      <b>Urgence médicale</b>
+      <p>Pour une urgence médicale en France.</p>
+      <a class="button" href="tel:15">Appeler le 15</a>
+    </div>
+
+    <div class="contact">
+      <strong>112</strong>
+      <b>Urgences européennes</b>
+      <p>Pour une urgence nécessitant une intervention immédiate.</p>
+      <a class="button red" href="tel:112">Appeler le 112</a>
+    </div>
+
+    <div class="contact">
+      <strong>17</strong>
+      <b>Police et gendarmerie</b>
+      <p>En cas de danger ou de menace immédiate.</p>
+      <a class="button red" href="tel:17">Appeler le 17</a>
+    </div>
+  </div>
+  <p class="small">
+    Les appels directs nécessitent un téléphone compatible.
+    Les services d'aide ne remplacent pas les secours en cas d'urgence.
+  </p>
 </section>
 
-<section id="soutenir">
-<h2>Nous soutenir</h2>
-<p>Ce projet a pour objectif de sensibiliser, informer et orienter les personnes victimes de harcèlement.</p>
-<p>Vous souhaitez contribuer au développement du projet ou proposer un partenariat ?</p>
-<p>Contact : adresse e-mail à ajouter avant le lancement public.</p>
+<section id="conseils">
+  <h2 class="section-title">🌱 Quelques conseils utiles</h2>
+
+  <div class="grid">
+    <div class="card">
+      <div class="emoji">🧒</div>
+      <h3>Pour les victimes</h3>
+      <ul class="steps">
+        <li>Parle à un adulte de confiance.</li>
+        <li>Ne reste pas seul face au harcèlement.</li>
+        <li>En ligne, conserve les preuves si tu peux le faire sans danger.</li>
+        <li>Tu n'es jamais responsable du harcèlement que tu subis.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="emoji">👨‍👩‍👧</div>
+      <h3>Pour les parents</h3>
+      <ul class="steps">
+        <li>Écoutez votre enfant sans le juger.</li>
+        <li>Prenez ses paroles au sérieux.</li>
+        <li>Contactez l'établissement scolaire.</li>
+        <li>Demandez de l'aide au 3018 si nécessaire.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🤝</div>
+      <h3>Pour les témoins</h3>
+      <ul class="steps">
+        <li>Ne participez jamais aux moqueries.</li>
+        <li>Soutenez la personne isolée.</li>
+        <li>Prévenez un adulte de confiance.</li>
+        <li>Ne partagez pas les contenus humiliants.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="help-box">
+    <h2>💜 Un dernier message</h2>
+    <p>
+      Demander de l'aide n'est pas une faiblesse.
+      Tu as le droit de te sentir en sécurité, respecté et écouté.
+      Tu n'as pas à affronter le harcèlement seul.
+    </p>
+    <a href="#assistant" class="button">Parler à l'assistant</a>
+  </div>
 </section>
 
 </main>
 
 <footer>
-<strong>NON AU HARCÈLEMENT</strong>
-<p>Ensemble, faisons reculer le harcèlement.</p>
-<small>Site indépendant de sensibilisation. Il ne remplace pas l'aide des professionnels ou des services d'urgence.</small>
+  <h3>💜 Non au harcèlement</h3>
+  <p>Écouter • Informer • Accompagner</p>
+  <p>
+    Ce site est un outil d'information et d'orientation.
+    Il ne remplace pas l'accompagnement d'un professionnel
+    ni les services d'urgence.
+  </p>
 </footer>
 
-
 <script>
-const form = document.getElementById("aideForm");
-const resultat = document.getElementById("resultat");
-const texteResultat = document.getElementById("texteResultat");
+const WORKER_URL =
+  "https://non-au-harcelement.nurets0412.workers.dev/";
 
-const SERVEUR_HARCELEMENT =
-  "https://non-au-harcelement.nurets0412.workers.dev";
+const form = document.getElementById("helpForm");
+const resultBox = document.getElementById("result");
+const sendButton = document.getElementById("sendButton");
 
-async function envoyerAuServeur(message) {
-  try {
-    const reponse = await fetch(SERVEUR_HARCELEMENT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message })
-    });
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
 
-    const donnees = await reponse.json();
+  const situation =
+    document.getElementById("situation").value;
+  const message =
+    document.getElementById("message").value.trim();
 
-    if (!reponse.ok) throw new Error("Erreur serveur");
-
-    return donnees.response;
-  } catch (erreur) {
-    return "Le service automatique est indisponible. Tu peux contacter le 3018 ou demander de l'aide à un adulte de confiance.";
+  if (!situation || message.length < 2) {
+    resultBox.style.display = "block";
+    resultBox.className = "error";
+    resultBox.textContent =
+      "Merci de choisir une situation et d'écrire ton message.";
+    return;
   }
-}
 
-form.addEventListener("submit", async function(e) {
-  e.preventDefault();
+  sendButton.disabled = true;
+  sendButton.textContent = "Réponse en cours...";
+  resultBox.style.display = "block";
+  resultBox.className = "";
+  resultBox.textContent = "Je prépare une réponse pour t'aider...";
 
-  const bouton = form.querySelector('button[type="submit"]');
-  const type = document.getElementById("type").value;
-  const message = document.getElementById("message").value.trim();
-
-  const texte =
-    "J'ai besoin d'aide.\n\nType de situation : " +
-    type + "\n\nCe que je souhaite expliquer :\n" +
-    (message || "Je préfère expliquer ma situation directement.");
-
-  bouton.disabled = true;
-  bouton.textContent = "Préparation de la réponse...";
-
-  resultat.style.display = "block";
-  texteResultat.textContent = "Nous préparons une réponse...";
-
-  const reponse = await envoyerAuServeur(texte);
-
-  texteResultat.textContent =
-    texte + "\n\n--- Réponse automatique ---\n" + reponse;
-
-  bouton.disabled = false;
-  bouton.textContent = "Obtenir une réponse";
-
-  resultat.scrollIntoView({ behavior: "smooth" });
-});
-
-document.getElementById("copier").addEventListener("click", async function() {
   try {
-    await navigator.clipboard.writeText(texteResultat.textContent);
-    this.textContent = "Message copié !";
-  } catch(e) {
-    this.textContent = "Copie impossible : sélectionne le texte manuellement.";
-  }
-});
-</script>
-</body>
-</html>
-
-</script>
-
-<script>
-const SERVEUR_HARCELEMENT =
-  "https://non-au-harcelement.nurets0412.workers.dev";
-
-async function envoyerAuServeur(message) {
-  try {
-    const resultat = await fetch(SERVEUR_HARCELEMENT, {
+    const response = await fetch(WORKER_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({ message })
+      body: JSON.stringify({
+        message:
+          "Type de situation : " + situation +
+          "\n\nCe que je souhaite expliquer :\n" + message
+      })
     });
 
-    const donnees = await resultat.json();
+    const data = await response.json();
 
-    if (!resultat.ok) {
-      throw new Error("Erreur du serveur");
+    if (!response.ok) {
+      throw new Error(data.error || "Erreur de connexion.");
     }
 
-    return donnees.response;
-  } catch (erreur) {
-    return "Impossible de contacter le service pour le moment. Tu peux contacter le 3018 ou demander de l'aide à un adulte de confiance.";
+    if (!data.response) {
+      throw new Error("Aucune réponse reçue.");
+    }
+
+    resultBox.textContent = data.response;
+    resultBox.className = "";
+  } catch (error) {
+    resultBox.className = "error";
+    resultBox.textContent =
+      "Je n'arrive pas à contacter l'assistant pour le moment. " +
+      "Si tu es en danger, appelle le 112 ou le 17. " +
+      "Tu peux aussi contacter le 3018 pour le harcèlement.";
+  } finally {
+    sendButton.disabled = false;
+    sendButton.textContent = "Envoyer mon message";
   }
-}
+});
 </script>
+
 </body>
 </html>
